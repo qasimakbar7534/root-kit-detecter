@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rootkit-detector"
+description = "Checks a Linux system for signs of a rootkit"
+readme = "README.md"
+requires-python = ">=3.9"
+dynamic = ["version"]
+
+[project.scripts]
+rootkit-detector = "rootkit_detector.cli:main"
+
+[tool.setuptools]
+packages = ["rootkit_detector"]
+
+[tool.setuptools.dynamic]
+version = { attr = "rootkit_detector.__version__" }
